@@ -1,0 +1,8 @@
+{
+  "appId": "com.rizkadwi.pphbadan",
+  "appName": "Kalkulator PPh Badan",
+  "webDir": "docs",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}
