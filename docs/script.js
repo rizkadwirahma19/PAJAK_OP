@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const money = ['omzetLalu', 'omzet', 'hpp', 'biaya', 'lain', 'biayaLain', 'korPos', 'korNeg', 'rugi', 'finalLain', 'pph22', 'pph23', 'pph24', 'pph25', 'setor'];
   const selects = ['bentuk', 'tahun', 'skema'];
-  const fields = [...money, ...selects, 'daftar'];
+  const fields = [...money, ...selects, 'daftar', 'nama', 'alamat'];
   const fmt = n => (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toLocaleString('id-ID');
   const rp = n => 'Rp' + fmt(n);
   const num = id => Number($(id).value.replace(/[^\d]/g, '')) || 0;
@@ -133,7 +133,7 @@
     if (bentuk === 'tbk' && skema === 'umum') w.push('Bila syarat saham publik minimal 40% terpenuhi, pilih skema Perseroan Terbuka 19%.');
     $('warns').innerHTML = w.map(t => `<div class="warn">${esc(t)}</div>`).join('');
 
-    last = [`RINGKASAN PPh BADAN — Tahun Pajak ${tahun}`, `Bentuk: ${$('bentuk').selectedOptions[0].text}`, `Skema: ${skemaNama}`,
+    last = [`RINGKASAN PPh BADAN — Tahun Pajak ${tahun}`, `Nama: ${$('nama').value || '-'}`, `Alamat: ${$('alamat').value || '-'}`, `Bentuk: ${$('bentuk').selectedOptions[0].text}`, `Skema: ${skemaNama}`,
       ...rows.map(r => `${r[0]}. ${r[1]}: Rp${fmt(r[2])}`), `Status: ${status}`, ...w.map(t => 'Catatan: ' + t)].join('\n');
     $('copied').textContent = '';
     try { localStorage.setItem('pphbadan', JSON.stringify(Object.fromEntries(fields.map(k => [k, $(k).value])))); } catch (e) {}
@@ -151,14 +151,14 @@
     calc();
   }
 
-  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => isi(CONTOH[b.dataset.p])));
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => isi({ ...CONTOH[b.dataset.p], nama: $('nama').value, alamat: $('alamat').value })));
   $('reset').addEventListener('click', () => isi({}));
   money.forEach(id => {
     const e = $(id);
     e.addEventListener('input', calc);
     e.addEventListener('blur', () => { if (e.value.trim() !== '') e.value = fmt(num(id)); });
   });
-  [...selects, 'daftar'].forEach(id => $(id).addEventListener('input', calc));
+  [...selects, 'daftar', 'nama', 'alamat'].forEach(id => $(id).addEventListener('input', calc));
 
   function salinLama(teks) {
     const t = document.createElement('textarea');
