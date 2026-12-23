@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<title>Kalkulator PPh Badan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Kalkulator PPh Badan</h1>
+<p class="lead">Hitung PPh Badan terutang setahun (tarif 22%, fasilitas Pasal 31E, Perseroan Terbuka, atau PPh Final 0,5%), lalu lihat apakah SPT Tahunan kurang bayar, lebih bayar, atau nihil. Semua angka dalam rupiah per tahun.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="grid">
+<form id="frm" autocomplete="off" onsubmit="return false" data-pane="data" class="on">
+
+<div class="card">
+<div class="sec-h"><h2>1. Identitas &amp; skema tarif</h2><span id="skemaTxt"></span></div>
+<div class="f"><label for="bentuk">Bentuk badan</label><select id="bentuk"><option value="pt">PT (Perseroan Terbatas)</option><option value="tbk">PT Terbuka (Tbk)</option><option value="perorangan">PT Perorangan</option><option value="koperasi">Koperasi</option><option value="cv">CV</option><option value="firma">Firma</option><option value="bumdes">BUMDes / BUMDesma</option></select></div>
+<div class="f"><label for="tahun">Tahun pajak</label><select id="tahun"><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option></select></div>
+<div class="f"><label for="skema">Skema tarif</label><select id="skema"><option value="umum">Tarif umum 22% (+ Pasal 31E)</option><option value="tbk">Perseroan Terbuka 19%</option><option value="final">PPh Final 0,5%</option></select></div>
+<div class="f m-final"><label for="daftar">Tahun terdaftar sebagai WP<small>Menentukan hak memakai tarif final</small></label><input id="daftar" inputmode="numeric" maxlength="4"></div>
+<div class="f m-final"><label for="omzetLalu">Peredaran bruto tahun sebelumnya<small>Batas Rp4,8 miliar</small></label><input id="omzetLalu" inputmode="numeric"></div>
+</div>
+<div class="card">
+<div class="sec-h"><h2>2. Laba rugi komersial</h2><span>Dari laporan keuangan</span></div>
+<div class="f"><label for="omzet">Peredaran bruto usaha<small>Penjualan / pendapatan usaha, di luar yang dikenai PPh final lain</small></label><input id="omzet" inputmode="numeric"></div>
+<div class="f"><label for="hpp">Harga pokok penjualan</label><input id="hpp" inputmode="numeric"></div>
+<div class="f"><label for="biaya">Biaya usaha<small>Gaji, sewa, penyusutan, pemasaran, dll.</small></label><input id="biaya" inputmode="numeric"></div>
+<div class="f"><label for="lain">Penghasilan luar usaha (non-final)</label><input id="lain" inputmode="numeric"></div>
+<div class="f"><label for="biayaLain">Biaya luar usaha</label><input id="biayaLain" inputmode="numeric"></div>
+<div class="f total"><label>Laba neto komersial</label><div class="auto" id="labaKom">0</div></div>
+</div>
+<div class="card m-umum">
+<div class="sec-h"><h2>3. Koreksi fiskal</h2><span>Rekonsiliasi</span></div>
+<div class="f"><label for="korPos">Koreksi fiskal positif<small>Natura tertentu, sanksi pajak, sumbangan, cadangan, biaya pribadi, dll.</small></label><input id="korPos" inputmode="numeric"></div>
+<div class="f"><label for="korNeg">Koreksi fiskal negatif<small>Mis. selisih penyusutan fiskal lebih besar</small></label><input id="korNeg" inputmode="numeric"></div>
+<div class="f"><label for="rugi">Kompensasi kerugian<small>Sisa rugi fiskal 5 tahun terakhir</small></label><input id="rugi" inputmode="numeric"></div>
+<div class="f total"><label>Laba neto fiskal</label><div class="auto" id="netoFis">0</div></div>
+</div>
+<div class="card">
+<div class="sec-h"><h2>4. Penghasilan final &amp; bukan objek</h2><span>Dilaporkan terpisah</span></div>
+<div class="f"><label for="finalLain">Penghasilan final lain &amp; bukan objek pajak<small>Bunga deposito, sewa tanah/bangunan, dividen, dll. Nilai bruto, jangan diisi lagi di bagian 2. Ikut menentukan batas Pasal 31E</small></label><input id="finalLain" inputmode="numeric"></div>
+</div>
+<div class="card">
+<div class="sec-h"><h2>5. Kredit pajak</h2><span>Pajak yang sudah dipotong/dibayar</span></div>
+<div class="m-umum"><div class="f"><label for="pph22">PPh 22<small>Impor, penjualan ke instansi pemerintah</small></label><input id="pph22" inputmode="numeric"></div><div class="f"><label for="pph23">PPh 23<small>Dipotong atas jasa, sewa selain tanah/bangunan, royalti</small></label><input id="pph23" inputmode="numeric"></div><div class="f"><label for="pph24">PPh 24<small>Pajak luar negeri yang dapat dikreditkan</small></label><input id="pph24" inputmode="numeric"></div><div class="f"><label for="pph25">PPh 25 dibayar sendiri<small>Total angsuran setahun, termasuk pokok STP</small></label><input id="pph25" inputmode="numeric"></div></div>
+<div class="m-final"><div class="f"><label for="setor">PPh final yang sudah disetor/dipotong<small>Total setoran bulanan setahun</small></label><input id="setor" inputmode="numeric"></div></div>
+</div>
+
+<div class="btns">
+<button type="button" class="pri" data-p="kecil">Contoh: omzet 3 M</button>
+<button type="button" data-p="menengah">Contoh: omzet 30 M</button>
+<button type="button" data-p="koperasi">Contoh: koperasi final</button>
+<button type="button" id="reset">Kosongkan</button>
+</div>
+<div class="btns mob"><button type="button" class="pri" data-go="hasil" style="flex:1 1 100%">Lihat hasil perhitungan →</button></div>
+</form>
+
+<aside class="res" data-pane="hasil">
+<div class="big">
+<div class="lbl" id="rJudul">PPh Badan terutang</div>
+<div class="num" id="rTerutang">Rp0</div>
+<div class="kv">
+<span id="rNetoLbl">Laba neto fiskal</span><b id="rNeto">0</b>
+<span>Kompensasi kerugian</span><b id="rRugi">0</b>
+<span id="rPkpLbl">Penghasilan Kena Pajak</span><b id="rPkp">0</b>
+<span>Tarif efektif</span><b id="rEff">0%</b>
+<span class="sep"></span>
+<span>Kredit pajak</span><b id="rKredit">0</b>
+<span id="rKBLbl">Kurang / lebih bayar</span><b id="rKB">0</b>
+</div>
+<span class="stat ni" id="rStat">NIHIL</span>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="sec-h"><h2 style="font-size:18px">Lapisan tarif</h2><span>PKP per tarif</span></div>
+<div class="layers" id="layers"></div>
+<div class="kv" style="margin-top:14px;font-size:14px">
+<span>Angsuran PPh 25 tahun depan / bulan</span><b id="r25">0</b>
+</div>
+<div class="btns"><button type="button" id="copy">Salin ringkasan</button><span id="copied" class="note" style="align-self:center" role="status"></span></div>
+</div>
+<div id="warns"></div>
+</aside>
+</div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="card" data-pane="rincian">
+<div class="sec-h"><h2>Rincian penghitungan ala SPT Tahunan Badan</h2><span>Ringkasan untuk simulasi</span></div>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>No</th><th>Uraian</th><th class="n">Jumlah (Rp)</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card" data-pane="info">
+<h2>Catatan &amp; dasar hukum</h2>
+<ul class="note">
+<li>Tarif umum PPh Badan 22% (Pasal 17 ayat (1) huruf b UU PPh s.t.d.d. UU HPP).</li>
+<li>Pasal 31E: peredaran bruto s.d. Rp50 miliar mendapat pengurangan tarif 50% (menjadi 11%) atas PKP dari bagian peredaran bruto s.d. Rp4,8 miliar. Jika omzet di atas Rp4,8 miliar, PKP yang mendapat fasilitas = (4,8 miliar ÷ peredaran bruto) × PKP.</li>
+<li>Perseroan Terbuka: 19% bila minimal 40% saham disetor diperdagangkan di bursa dan syarat lain (PP 55/2022, PMK 40/2023) terpenuhi.</li>
+<li>PPh Final 0,5% setelah PP 20/2026 (berlaku 22 April 2026): untuk badan hanya PT Perorangan (tanpa batas waktu) dan koperasi (4 tahun pajak). PT, CV, firma, dan BUMDes lama hanya sampai jatah waktu menurut PP 55/2022 habis. Ada ketentuan peralihan lain, termasuk untuk PT Perorangan tenaga ahli yang hanya sampai tahun pajak 2026.</li>
+<li>PKP dibulatkan ke bawah dalam ribuan rupiah penuh. Rugi fiskal dapat dikompensasikan maksimal 5 tahun (Pasal 6 ayat (2) UU PPh).</li>
+<li>Angsuran PPh 25 memakai rumus umum (PPh terutang − PPh 22/23/24) ÷ 12. Penghasilan tidak teratur dan WP tertentu (bank, BUMN, BUMD, perusahaan terbuka) memakai ketentuan lain.</li>
+<li>Alat bantu ini untuk simulasi dan pembelajaran, bukan pengganti penghitungan resmi di Coretax.</li>
+</ul>
+</div>
+</div></section>
+
+<button type="button" class="mini" data-go="hasil"><span>PPh terutang<br><b id="mTu">Rp0</b></span><span class="stat ni" id="mStat">NIHIL</span></button>
+<nav class="nav" aria-label="Menu">
+<button type="button" data-go="data" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M9 12h6 M9 16h6 M9 8h3"/></svg>Isi data</button>
+<button type="button" data-go="hasil"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8 M8 11h2 M14 11h2 M8 15h2 M14 15h2"/></svg>Hasil</button>
+<button type="button" data-go="rincian"><svg viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg>Rincian</button>
+<button type="button" data-go="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.5"/></svg>Info</button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
